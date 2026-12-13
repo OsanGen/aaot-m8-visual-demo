@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Inside the Mailroom: From Ticket to Decision</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div class="presentation">
+  <header class="mast">
+    <div class="name">
+      <svg viewBox="0 0 48 42" fill="white" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true">
+        <path fill="var(--blue)" d="M3 24 10 10h28l7 14v12H3Z"/>
+        <path d="M13 25V4h22v21M18 10h12m-12 6h8"/>
+        <path fill="var(--blue)" d="M3 23h13l4 5h8l4-5h13v13H3Z"/>
+      </svg>
+      Inside the Mailroom
+    </div>
+    <div class="count"><div id="segments" aria-hidden="true"></div><span id="position"></span></div>
+  </header>
+
+  <main id="stage" aria-labelledby="headline" tabindex="-1">
+    <div class="intro">
+      <h1 id="headline"></h1>
+      <p id="subtitle"></p>
+    </div>
+    <div id="scene"></div>
+    <div class="scope">
+      <span id="notice"></span>
+      <span id="pending" hidden></span>
+    </div>
+  </main>
+
+  <footer>
+    <nav class="transport" aria-label="Scene controls">
+      <button id="previous" data-icon="left">Previous</button>
+      <div class="playback">
+        <button id="play" data-icon="play">Play</button>
+        <button id="pause" data-icon="pause">Pause</button>
+        <button id="replay" data-icon="replay">Replay scene</button>
+        <button id="final" data-icon="end">Show final state</button>
+      </div>
+      <button id="next" data-icon="right">Next</button>
+    </nav>
+    <div class="utilities">
+      <span class="disclaimer">Illustrative workflow. No live ticket actions.</span>
+      <div class="tools">
+        <button id="reset" data-icon="reset">Reset demo</button>
+        <button id="motion" role="switch" aria-checked="false"><span class="switch" aria-hidden="true"></span>Reduced motion</button>
+        <button id="terms" aria-haspopup="dialog" data-icon="book">Terms</button>
+        <button id="notes" aria-haspopup="dialog" data-icon="notes">Presenter notes</button>
+      </div>
+    </div>
+  </footer>
+</div>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-top"><h2 id="panel-title"></h2><button id="close" aria-label="Close" data-icon="close" autofocus></button></div>
+  <div id="panel-content"></div>
+</dialog>
+<div class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
