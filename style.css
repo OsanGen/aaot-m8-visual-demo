@@ -116,10 +116,11 @@ nav svg {width:1.25em; stroke:currentColor; fill:none; stroke-width:2; stroke-li
 .steps li {display:flex; align-items:baseline; gap:1em; padding:.46em .55em .46em 0; border-bottom:1px solid var(--rule)}
 .steps li:last-child {border:none}
 .steps li span {font-size:.83em; letter-spacing:.02em; font-weight:600; font-variant-numeric:tabular-nums; color:var(--muted)}
-.steps .marked {background:var(--yellow); font-weight:630; box-shadow:-.55em 0 var(--yellow); border-radius:0 5px 5px 0; border-color:transparent}
+.steps .marked {background:linear-gradient(var(--yellow),var(--yellow)) left center/100% 100% no-repeat;
+  font-weight:630; margin-left:-.5em; padding-left:.5em; border-radius:5px; border-color:transparent}
 /* Opening. Six separate envelopes sit behind the lip of the tray. */
 .start {width:calc(45 * var(--u)); position:relative; display:grid; place-items:center; padding-block:calc(1 * var(--u))}
-.sky,.spot::before {content:""; position:absolute; width:67%; aspect-ratio:1; background:var(--blue); border-radius:50%}
+.sky,.spot .aura { position:absolute; width:67%; aspect-ratio:1; background:var(--blue); border-radius:50%}
 .sky {background:radial-gradient(ellipse at 50% 40%,#f5fbff,#e5f3ff 75%); top:2%}
 .start .sparks {right:7%; top:5%; width:10%}
 .trail {position:absolute; width:30%; left:-12%; top:17%; stroke-width:2.3; stroke-dasharray:6 8; stroke:#7195b6}
@@ -141,7 +142,7 @@ nav svg {width:1.25em; stroke:currentColor; fill:none; stroke-width:2; stroke-li
 .follow .visual {height:calc(25 * var(--u))}
 .follow .arrow {width:17cqw}
 .spot {width:calc(25 * var(--u)); aspect-ratio:1; display:grid; place-items:center; position:relative}
-.spot::before {inset:1%; width:auto}
+.spot .aura {inset:1%; width:auto}
 .spot .a2 {width:96%; transform:rotate(-9deg)}
 .spot .sparks {top:5%; right:1%}
 .guide {gap:1.8cqw}
@@ -197,7 +198,8 @@ nav svg {width:1.25em; stroke:currentColor; fill:none; stroke-width:2; stroke-li
 .outputs .visual {height:calc(9 * var(--u))}
 .outputs .art {width:calc(9 * var(--u))}
 .outputs h2 {font-size:var(--font)}
-.front {position:absolute; width:100%; top:20%; opacity:0; pointer-events:none}
+.front {position:absolute; width:100%; top:20%; pointer-events:none}
+.front .art {opacity:0}
 .front .art {width:100%}
 .front .a10 {position:absolute; top:-8%; left:4%; width:92%}
 .reveal .tag {margin-top:1.5svh}
@@ -211,7 +213,7 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
 .pair {width:100%}
 .pair>h2 {font-size:var(--font); background:var(--blue); padding:.13em .52em; border-radius:5px}
 .pair .twins {position:relative; margin:1.6svh auto 1.9svh; padding-top:1.8svh; gap:2cqw}
-.pair .twins::before {position:absolute; content:""; left:24%; right:24%; height:1.6svh; top:0;
+.pair .brace {position:absolute; left:24%; right:24%; height:1.6svh; top:0;
   border:2px solid var(--ink); border-bottom:none; border-radius:10px 10px 0 0}
 .pair .visual {height:calc(13 * var(--u))}
 .pair .art:not(.a13) {width:calc(13 * var(--u))}
@@ -432,7 +434,7 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
   .station p {font-size:16px; align-self:start}
   .guide .arrow,.condition .arrow,.stages .arrow,.receiving .arrow,.overview .arrow,.decision .arrow {
     display:flex; width:auto; font-size:15px; align-items:center; margin:0; gap:0; justify-content:center}
-  .guide .arrow svg,.condition .arrow svg,.stages .arrow svg,.receiving .arrow svg,.overview .arrow svg,.decision .arrow svg {
+  .guide .arrow svg,.condition .arrow svg,.stages .arrow svg,.receiving .arrow svg,.decision .arrow svg {
     width:39px; transform:rotate(90deg); height:26px; stroke-width:2}
   .plus {font-size:28px; line-height:1; margin:0}
   .workbench {width:93cqw}
@@ -584,7 +586,7 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
   .outline .steps li {padding-block:.04em; line-height:1.23}
   #stage:has(.overview) {padding-block:9px; gap:8px}
   .overview .arrow {height:21px}
-  .overview .arrow svg {width:27px}
+  .overview .arrow span {font-weight:580}
   .overview .doc-title .art {width:26px}
   .overview h2 {font-size:18px}
   .overview .blockers {gap:3px}
@@ -602,4 +604,67 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
   .receiving>.station .a5 {width:36cqw}
   .record .sheet-art>.art {width:65px}
   .record dl {gap:5px}
+}
+
+/* V2. Layers are artwork only. The final layout never needs an animation to finish. */
+.art:not(.a1,.a10,.a13,.envelope) img {filter:drop-shadow(0 4px 2.5px #24395014)}
+.mail-stack .envelope img {filter:drop-shadow(0 3px 1.5px #24395016)}
+.a13 {transform-origin:51% 10%}
+.stages .built {transform-box:fill-box; transform-origin:center bottom}
+.ink.route {position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2}
+.transient {opacity:0; pointer-events:none}
+.ink.twine {stroke:#916513; stroke-width:1.65}
+.ink.ownership-line {stroke:#cc9123; stroke-width:2.5}
+.ink.streams {stroke:#4184b5; stroke-width:2.75}
+.ink.perimeter {stroke:#358367; stroke-width:2.5}
+.route path {stroke-linejoin:round}
+.receipt .a12:not(.missing)::before {content:""; position:absolute; top:6%; height:3.3%; left:31%; width:38%;
+  border-radius:100vw; background:#344150; box-shadow:0 -3px 0 2px #d9e7f2; z-index:1}
+.receipt .a12:not(.missing)::after {content:""; position:absolute; inset:9.1% 34.5% auto; height:4%;
+  background:linear-gradient(#26364338,transparent)}
+.statuses .visual,.duo svg {filter:drop-shadow(0 4px 1px #24395010)}
+.blocked .arrow:nth-child(4) path {stroke-width:3.2}
+.stopped {position:absolute; z-index:3}
+.condition.held .visual .attached {position:absolute; top:41%; right:4%; width:34%; transform:rotate(14deg)}
+.held + .tag .a13 {display:none}
+.label-to-field {position:absolute; left:19%; top:13%; width:62%}
+.label-to-field .a11 {width:100%}
+.reveal .mechanism {isolation:isolate}
+.underlay {position:absolute; inset:8% 2% 6%; z-index:-1; pointer-events:none; border-radius:50%;
+  background:radial-gradient(#559cd774 .9px,transparent 1.35px) 50% 50% / 14px 14px,
+  radial-gradient(ellipse closest-side,#e6f5ff,transparent);
+  mask-image:radial-gradient(ellipse closest-side,#000,transparent)}
+.reveal .front img {filter:none}
+.reveal .tools {position:relative; z-index:1}
+.reveal .outputs h2 {font-weight:650}
+.record .a6 {transform-origin:center}
+.ledger .a7 {z-index:1}
+.pair .brace {pointer-events:none}
+.delivery {position:absolute; z-index:3; display:flex; align-items:flex-end; justify-content:center;
+  filter:drop-shadow(0 4px 3px #2035461c)}
+.delivery .art {width:56%}
+.delivery .a9 {width:70%}
+.delivery .a7,.delivery .a9 {margin-left:-12%}
+.delivery .a13 {width:34%; position:absolute; right:-5%; top:26%; transform:rotate(-14deg)}
+.documents .a9 .print {stroke-width:1.8}
+.blueprint .print {display:none}
+.cover {position:absolute; inset:9% 16% 4% 15%; background:linear-gradient(90deg,#e9a9c5 0 6%,#f8dce8 7% 100%);
+  border:2px solid #30303a; border-radius:4%; transform-origin:left; box-shadow:2px 3px 4px #20242b18}
+.cover::after {content:""; position:absolute; inset:19% 16% auto 24%; height:13%;
+  border-block:3px solid #20242b99}
+.blueprint .crease {position:absolute; inset:23% 4.8% 11%; opacity:0;
+  background:repeating-linear-gradient(90deg,#5572892e 0%,#fff8 25%,#7c96a633 49.6%,#5567774f 49.9%,#4a586744 50%)}
+.tabs .active {transform-origin:bottom center}
+#stage[data-slide="20"] .copy section:last-child h2 {width:fit-content;
+  background:linear-gradient(var(--mint),var(--mint)) left bottom/100% 25% no-repeat}
+.ink.governance-line {stroke:#c88a15; stroke-width:2.6; filter:drop-shadow(0 2px 0 #ffedb8)}
+@media (min-width:761px) {
+  .overview .arrow {height:32px}
+}
+.closing-mark {white-space:nowrap; background:linear-gradient(var(--pink),var(--pink)) left 90%/100% .29em no-repeat}
+@media (max-width:760px) {
+  .art:not(.a1,.a10,.a13,.envelope) img {filter:drop-shadow(0 2px 1px #24395014)}
+  .ink.twine,.ink.ownership-line,.ink.governance-line {stroke-width:1.6}
+  .tag .a13 {transform-origin:50% 10%}
+  .cover {border-width:1px}
 }
