@@ -667,7 +667,7 @@ function route(d,cls) {
 function drawBindings() {
   all('.binding').forEach(el=>el.remove());
   if(find('.desk-scene')) {
-    const a=anchor('.draft',.88,.81),b=anchor('.a13',.61,.1);
+    const a=anchor('.draft',.88,.71),b=anchor('.a13',.64,.18);
     route(`M${a.x} ${a.y} Q${a.x+13} ${b.y-10} ${b.x} ${b.y}`,'binding twine');
   }
   if(find('.overview')) {
@@ -682,9 +682,14 @@ function drawBindings() {
   }
   if(find('.plan .tabs .active:last-child')) {
     const a=anchor('.tag',compact() ? .5:1,compact()?1:.5),b=anchor('.plan .number',0,.5);
-    const corner=compact()?b.x-7:(a.x+b.x)/2;
-    route(compact()?`M${a.x} ${a.y} C${a.x} ${a.y+12} ${corner} ${a.y} ${corner} ${a.y+12} V${b.y-6} q0 6 6 6 H${b.x}`:
-      `M${a.x} ${a.y} C${corner+25} ${a.y} ${corner-25} ${b.y} ${b.x} ${b.y}`,'binding ownership-line');
+    if(compact()) {
+      // The hold sits beside the plan on short phones. Clear both before turning.
+      const y=Math.max(a.y,anchor('.blueprint',.5,.91).y)+7;
+      route(`M${a.x} ${a.y} V${y-7} q0 7 -7 7 H${b.x} q-7 0 -7 7 V${b.y-7} q0 7 7 7`,'binding ownership-line');
+    } else {
+      const corner=(a.x+b.x)/2;
+      route(`M${a.x} ${a.y} C${corner+25} ${a.y} ${corner-25} ${b.y} ${b.x} ${b.y}`,'binding ownership-line');
+    }
   }
 }
 
@@ -695,8 +700,8 @@ function arrival() {
     const side=i%2?1:-1;
     play(node,[
       {translate:`${-side*16}% -45%`,rotate:`${-side*14}deg`,opacity:0},
-      {translate:`${-side*5}% -28%`,rotate:`${side*5}deg`,opacity:1,offset:.35},
-      {translate:'0 3%',rotate:`${side*2}deg`,opacity:1,offset:.76},
+      {translate:`${-side*5}% -28%`,rotate:`${side*5}deg`,opacity:1,offset:.35,easing:'ease-out'},
+      {translate:'0 2%',rotate:`${side}deg`,opacity:1,offset:.76,easing:'ease-in-out'},
       {translate:'0 0',rotate:'0deg',opacity:1}
     ],400,i*102,'linear');
   });

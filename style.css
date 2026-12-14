@@ -23,15 +23,18 @@ button {
   font-size:clamp(17px,1.45vw,20px); font-weight:620; gap:18px; touch-action:manipulation;
 }
 button:focus-visible {outline:3px solid #235c7a; outline-offset:4px}
-button:enabled:hover {background:#eef6ff; border-color:var(--ink)}
-button:enabled:active {translate:0 1px}
+@media (hover:hover) {
+  button:enabled:hover {background:#eef6ff; border-color:var(--ink)}
+  #next:enabled:hover {background:#34465d}
+}
+button:enabled:active {translate:0 1px; box-shadow:none}
 button:disabled {cursor:default; color:#7a8490; border-color:#d6dde5; background:#f9fafc}
 .deck {width:min(100% - 2 * var(--pad),1520px); margin:auto; min-height:100vh; min-height:100svh;
   display:grid; grid-template-rows:auto 1fr auto}
 .mast,.brand,.progress,nav,.scope,#pending {display:flex; align-items:center}
 .mast,nav {justify-content:space-between; gap:16px}
 .mast {min-height:clamp(68px,9.8svh,106px); border-bottom:1px solid var(--rule)}
-.brand {font-size:clamp(21px,1.8vw,29px); letter-spacing:-.041em; font-weight:720; gap:.5em}
+.brand {font-size:clamp(21px,1.8vw,29px); letter-spacing:-.032em; font-weight:720; gap:.5em}
 .brand svg {width:1.85em}
 .module {font-weight:520; color:var(--muted); font-size:.7em; padding-left:1.05em; margin-left:.42em;
   line-height:1.35; border-left:1px solid #cad3dc; letter-spacing:-.015em}
@@ -40,7 +43,8 @@ button:disabled {cursor:default; color:#7a8490; border-color:#d6dde5; background
 #position b {color:var(--ink); font-size:1.15em}
 #position span {padding-inline:.18em; color:#8794a4}
 #segments {display:flex; width:clamp(170px,21vw,350px); gap:5px}
-#segments span {height:7px; border-radius:8px; background:linear-gradient(90deg,var(--ink) var(--played),#e9edf2 var(--played))}
+#segments span {height:7px; border-radius:8px; background:#e7edf2}
+#segments span::before {content:""; display:block; width:var(--played); height:100%; background:var(--ink); border-radius:inherit}
 #stage {display:grid; grid-template-rows:auto 1fr auto; text-align:center; min-width:0; --accent:var(--blue);
   align-items:center; gap:clamp(15px,2.75svh,40px); padding:clamp(22px,4.2svh,58px) 0 clamp(22px,4.6svh,62px)}
 #stage[data-chapter="2"],#stage[data-chapter="3"] {--accent:var(--yellow)}
@@ -49,19 +53,19 @@ button:disabled {cursor:default; color:#7a8490; border-color:#d6dde5; background
 .heading {display:grid; gap:clamp(8px,1.55svh,21px)}
 #chapter {font-size:clamp(13px,1.03vw,16px); font-weight:690; text-transform:uppercase; color:#536073;
   letter-spacing:.14em; white-space:pre-wrap}
-h1 {font-size:clamp(36px,min(4.23vw,6.75svh),68px); line-height:1.1; letter-spacing:-.053em; font-weight:710}
+h1 {font-size:clamp(36px,min(4.23vw,6.75svh),68px); line-height:1.1; letter-spacing:-.042em; font-weight:700}
 mark {position:relative; z-index:0; color:inherit; background:transparent; display:inline-block}
-mark::before {content:""; z-index:-1; position:absolute; inset:63% -.04em 5%; background:var(--accent);
-  clip-path:polygon(0% 20%,35% 6%,68% 9%,100% 0,99% 55%,100% 91%,26% 96%,.5% 100%)}
+mark::before {content:""; z-index:-1; position:absolute; inset:64% -.065em 4%; background:var(--accent);
+  clip-path:polygon(0 16%,32% 7%,69% 8%,100% 0,99.6% 91%,67% 89%,31% 97%,.6% 100%)}
 #lesson {max-width:98%; margin-inline:auto}
 #lesson p:first-child {font-size:clamp(21px,min(2.02vw,3.22svh),32px); font-weight:575; line-height:1.26; letter-spacing:-.029em}
 #lesson p+p {font-size:var(--font); letter-spacing:-.018em; margin:clamp(6px,1.1svh,16px) auto 0; max-width:88ch; color:var(--muted)}
 footer {border-top:1px solid var(--rule)}
 nav {min-height:clamp(84px,12svh,124px); padding:12px 0}
 nav button {min-width:clamp(146px,13.3vw,196px); min-height:clamp(50px,6.6svh,64px); letter-spacing:-.018em}
+nav button:enabled {box-shadow:0 2px 0 #20242b16}
 nav svg {width:1.25em; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 #next:enabled {color:#fff; background:var(--ink); border-color:var(--ink)}
-#next:enabled:hover {background:#34465d}
 .scope {color:var(--muted); gap:.9em; justify-content:center; flex-wrap:wrap; font-size:clamp(15px,1.18vw,18px); letter-spacing:-.01em}
 #pending {gap:.48em; color:var(--ink); font-weight:580}
 #pending::before {content:""; width:.64em; height:.64em; border-radius:50%; background:#ffe290; border:1.5px solid}
@@ -88,6 +92,10 @@ nav svg {width:1.25em; stroke:currentColor; fill:none; stroke-width:2; stroke-li
 .sequence,.split,.twins {display:flex; align-items:center; justify-content:center; width:100%}
 .sequence {gap:2cqw}
 .station {display:grid; justify-items:center; align-content:center; gap:clamp(5px,1svh,12px); min-width:0}
+/* Keep related captions on the same baseline even when a description wraps. */
+@media (min-width:761px) {
+  .sequence:not(.receiving,.decision)>.station {align-self:stretch; align-content:start}
+}
 .visual {display:grid; place-items:center; position:relative; height:calc(17 * var(--u))}
 .visual .art {width:calc(16 * var(--u))}
 .station p,.copy p,.duo p {font-size:var(--font); color:var(--muted); letter-spacing:-.018em}
@@ -243,7 +251,9 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
 .plan .filename {font-weight:550; letter-spacing:0; font-size:var(--small); margin-bottom:1svh}
 .blueprint {position:relative; width:calc(34 * var(--u)); isolation:isolate}
 .blueprint .a9 {width:100%}
-.tabs {position:absolute; inset:9% 5.8% auto 5.8%; display:grid; grid-template-columns:repeat(8,1fr); gap:.8%; height:13%}
+/* Show only the sheet under the numbered tabs, down to its printed top edge. */
+.blueprint .a9 img {clip-path:inset(17.35% 0 0)}
+.tabs {position:absolute; inset:5% 6.6% auto; display:grid; grid-template-columns:repeat(8,1fr); gap:.8%; height:13%}
 .tabs span {font-size:calc(1.25 * var(--u)); line-height:1; display:grid; place-items:center; font-weight:670;
   border-radius:24% 24% 0 0; background:#edf1f5; color:#586476; box-shadow:inset 0 0 0 1.5px var(--ink)}
 .tabs .seen {background:var(--mint); color:var(--ink)}
@@ -390,15 +400,19 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
 @media (max-width:760px) {
   :root {--pad:5vw; --label:20px; --font:17px; --small:16px}
   .deck {max-width:600px; overflow-wrap:anywhere}
-  .mast {min-height:58px; gap:8px}
+  .mast {min-height:58px; gap:8px; position:relative; border-color:transparent}
   .brand {font-size:18px; gap:7px}
   .brand svg {width:1.75em}
-  #segments {display:none}
+  #segments {position:absolute; inset:auto 0 -1px; width:100%; gap:4px}
+  #segments span {height:3px}
   #position {font-size:15px}
   #stage,#stage:has(.documents),#stage:has(.blueprint) {padding-block:clamp(16px,2.8svh,28px); gap:clamp(15px,2.35svh,23px)}
   #chapter {font-size:12px; letter-spacing:.1em}
   .heading {gap:9px}
-  h1 {font-size:clamp(28px,7.8vw,40px); line-height:1.09; letter-spacing:-.044em}
+  h1 {font-size:clamp(28px,7.8vw,40px); line-height:1.1; letter-spacing:-.036em}
+  mark {display:inline; background:linear-gradient(var(--accent),var(--accent)) left 89% / 100% .3em no-repeat;
+    -webkit-box-decoration-break:clone; box-decoration-break:clone}
+  mark::before {display:none}
   #lesson {max-width:100%}
   #lesson p:first-child {font-size:20px}
   #lesson p+p {font-size:16px; line-height:1.34; margin-top:7px}
@@ -410,12 +424,13 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
   #panel {bottom:130px}
   .tag,.sheet-art .tag {font-size:15px}
   .tag .a13 {width:2.3em}
-  .tag>span {padding:.22em .48em}
+  .tag>span:last-child {padding:.22em .48em}
   .start {width:77cqw}
   .start .mail-stack {width:69cqw}
   .start .sky {width:77%}
   .spot {width:38cqw}
   .follow {gap:2cqw; display:grid; grid-template-columns:39fr 19fr 42fr}
+  .follow .station {align-self:start}
   .follow .station h2 {font-size:17px}
   .follow .arrow {width:100%; margin-bottom:2.2em; font-size:14px}
   .follow .mail-stack {width:36cqw}
@@ -486,8 +501,8 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
   .receiving .pair .visual {height:min(15cqw,70px)}
   .receiving .pair .art:not(.a13) {width:min(15cqw,70px)}
   .receiving>.station {width:100%; gap:4px}
-  .receiving>.station .visual,.decision>.station .visual {height:12cqw}
-  .receiving>.station .a5,.decision>.station .a5 {width:45cqw}
+  .receiving>.station .visual,.decision>.station .visual {height:min(12cqw,56px)}
+  .receiving>.station .a5,.decision>.station .a5 {width:min(45cqw,202px)}
   .receiving>.station p {max-width:none}
   .documents {width:100%; gap:9px}
   .documents .twins {gap:12px}
@@ -514,8 +529,8 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
   .outline .steps li {font-size:16px; padding-block:.15em}
   .human {gap:16px}
   .decision .station h2 {font-size:19px}
-  .packet .a8 {width:19cqw}
-  .packet .a9 {width:28cqw}
+  .packet .a8 {width:min(19cqw,85px)}
+  .packet .a9 {width:min(28cqw,124px)}
   .packet .tag {margin-top:5px}
   .choices {flex-direction:column; gap:3px}
   .choices li {font-size:16px; padding:3px 0}
@@ -534,7 +549,7 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
 @media (max-width:374px) {
   .brand {font-size:16px; gap:4px}
   #position {font-size:14px}
-  .sheet-art:not(.plan .sheet-art) {display:grid}
+  .sheet-art:not(.plan .sheet-art) {gap:4px}
   .sheet-art>.art {width:64px}
   .tag,.sheet-art .tag {font-size:14px}
   .twins .station h2 {overflow-wrap:anywhere}
@@ -556,6 +571,7 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
   .plan .page-label {font-size:16px}
   .choices li {padding-block:0}
   .decision,.receiving {gap:7px}
+  .human {gap:10px}
   .intake li {padding-block:.12em}
 }
 /* Compact portrait layouts keep the reading order and all text. */
@@ -592,8 +608,8 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
   .overview .blockers {gap:3px}
   .overview .blockers strong {font-size:16px}
   .overview .doc-title {margin-bottom:0}
-  .decision .packet .a9 {width:23cqw}
-  .decision .packet .a8 {width:15cqw}
+  .decision .packet .a9 {width:min(23cqw,99px)}
+  .decision .packet .a8 {width:min(15cqw,65px)}
   .documents {gap:4px}
   .documents .tag {margin-top:5px}
   .receiving .pair .twins {margin-block:6px}
@@ -604,6 +620,51 @@ code {background:#e8f4fe; border-radius:6px; font:500 clamp(16px,min(1.36vw,2.2s
   .receiving>.station .a5 {width:36cqw}
   .record .sheet-art>.art {width:65px}
   .record dl {gap:5px}
+}
+/* Small phone windows need room for the takeaway above the two tap targets. */
+@media (max-width:760px) and (max-height:700px) {
+  :root {--pad:4vw}
+  .mast {min-height:42px}
+  #stage,#stage:has(.documents),#stage:has(.blueprint),#stage:has(.overview) {padding-block:9px; gap:7px}
+  h1 {font-size:clamp(23px,6.5vw,30px)}
+  #lesson p:first-child {font-size:17px; line-height:1.2}
+  #lesson p+p {font-size:15px; line-height:1.23}
+  #scene {--gap:8px}
+  .sheet-art>.art,.record .sheet-art>.art {width:54px}
+  .record code {font-size:14px}
+  .record dt {line-height:1.2}
+  .pair .visual {height:min(21cqw,72px)}
+  .pair .art:not(.a13) {width:min(21cqw,72px)}
+  .receiving .pair .visual {height:min(13cqw,48px)}
+  .receiving .pair .art:not(.a13) {width:min(13cqw,48px)}
+  .receiving>.station .visual {height:38px}
+  .receiving>.station .a5 {width:138px}
+  .packet .tag {margin-top:1px}
+  .intake .mail-stack {width:min(23cqw,79px)}
+  .intake ul {margin:6px 0 9px}
+  .intake li {font-size:15px}
+}
+@media (max-width:374px) and (max-height:625px) {
+  nav {gap:4px 10px; padding-block:5px}
+  nav button {min-height:44px}
+  #chapter {font-size:10px}
+  .heading {gap:3px}
+  #lesson p:first-child {font-size:16px}
+  #lesson p+p {font-size:14px}
+  .station {gap:3px}
+  .station p,.pair .station p,.plan section p,.choices li {font-size:15px; line-height:1.23}
+  .receiving,.decision,.overview {gap:5px}
+  .receiving .arrow {margin-bottom:5px}
+  .receiving>.station {grid-template-columns:auto auto; width:auto; gap:1px 10px}
+  .receiving>.station .visual {grid-row:1/3}
+  .receiving>.station .a5 {width:103px}
+  .overview .doc-title .art {width:21px}
+  .outline .steps li {font-size:15px; line-height:1.13; padding-block:0}
+  .condition .visual,.stages .visual {height:48px}
+  .condition .visual .art,.stages svg:not(.trace) {width:48px}
+  .tag .a13 {width:1.9em}
+  .plan .blueprint {width:130px}
+  .plan section {padding-block:4px}
 }
 
 /* V2. Layers are artwork only. The final layout never needs an animation to finish. */
