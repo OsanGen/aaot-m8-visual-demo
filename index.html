@@ -5,63 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-  <title>Inside the Mailroom: From Ticket to Decision</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Inside the Mailroom · From ticket to decision</title>
+  <link rel="stylesheet" href="style.css?v=24">
   <link rel="icon" href="data:,">
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=24"></script>
 </head>
 <body>
-<div class="presentation">
-  <header class="mast">
-    <div class="name">
-      <svg viewBox="0 0 48 42" fill="white" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true">
-        <path fill="var(--blue)" d="M3 24 10 10h28l7 14v12H3Z"/>
-        <path d="M13 25V4h22v21M18 10h12m-12 6h8"/>
-        <path fill="var(--blue)" d="M3 23h13l4 5h8l4-5h13v13H3Z"/>
-      </svg>
-      Inside the Mailroom
-    </div>
-    <div class="count"><div id="segments" aria-hidden="true"></div><span id="position"></span></div>
-  </header>
-
-  <main id="stage" aria-labelledby="headline" tabindex="-1">
-    <div class="intro">
-      <h1 id="headline"></h1>
-      <p id="subtitle"></p>
-    </div>
-    <div id="scene"></div>
-    <div class="scope">
-      <span id="notice"></span>
-      <span id="pending" hidden></span>
-    </div>
-  </main>
-
-  <footer>
-    <nav class="transport" aria-label="Scene controls">
-      <button id="previous" data-icon="left">Previous</button>
-      <div class="playback">
-        <button id="play" data-icon="play">Play</button>
-        <button id="pause" data-icon="pause">Pause</button>
-        <button id="replay" data-icon="replay">Replay scene</button>
-        <button id="final" data-icon="end">Show final state</button>
+  <div class="deck">
+    <header class="mast">
+      <div class="brand">
+        <svg viewBox="0 0 48 44" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true">
+          <path fill="#dceffd" d="M3 26 10 15h28l7 11v12H3Z"/>
+          <g transform="rotate(-11 24 14)">
+            <rect fill="white" x="10" y="5" width="28" height="20" rx="2"/>
+            <path fill="#c0e2ff" d="M11 6l13 10L37 6Z"/>
+          </g>
+          <path fill="#bcdefb" d="M3 25h13l4 5h8l4-5h13v13H3Z"/>
+        </svg>
+        Inside the Mailroom
+        <span class="module">Module 8</span>
       </div>
-      <button id="next" data-icon="right">Next</button>
-    </nav>
-    <div class="utilities">
-      <span class="disclaimer">Illustrative workflow. No live ticket actions.</span>
-      <div class="tools">
-        <button id="reset" data-icon="reset">Reset demo</button>
-        <button id="motion" role="switch" aria-checked="false"><span class="switch" aria-hidden="true"></span>Reduced motion</button>
-        <button id="terms" aria-haspopup="dialog" data-icon="book">Terms</button>
-        <button id="notes" aria-haspopup="dialog" data-icon="notes">Presenter notes</button>
+      <div class="progress">
+        <div id="segments" aria-hidden="true"></div>
+        <span id="position"></span>
       </div>
-    </div>
-  </footer>
-</div>
-<dialog id="panel" aria-labelledby="panel-title">
-  <div class="panel-top"><h2 id="panel-title"></h2><button id="close" aria-label="Close" data-icon="close" autofocus></button></div>
-  <div id="panel-content"></div>
-</dialog>
-<div class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+    </header>
+    <main id="stage" aria-labelledby="headline">
+      <div class="heading">
+        <p id="chapter"></p>
+        <h1 id="headline"></h1>
+      </div>
+      <div id="scene"></div>
+      <div id="lesson"></div>
+    </main>
+    <footer>
+      <nav aria-label="Slide navigation">
+        <button id="previous" aria-keyshortcuts="ArrowLeft">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Previous
+        </button>
+        <div class="scope">
+          <span id="pending" hidden>Human review pending</span>
+          <span>Illustrative workflow. No live ticket actions.</span>
+        </div>
+        <button id="next" aria-keyshortcuts="ArrowRight">Next
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </button>
+      </nav>
+    </footer>
+  </div>
+  <aside id="panel" aria-label="Presenter tools" hidden>
+    <div class="panel-head"><h2 id="panel-title"></h2><button id="close" aria-label="Close panel">×</button></div>
+    <div id="panel-body"></div>
+  </aside>
+  <div id="announcement" class="sr-only" role="status" aria-atomic="true"></div>
+  <noscript>Enable JavaScript to present Inside the Mailroom.</noscript>
 </body>
 </html>
